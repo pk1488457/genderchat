@@ -1,16 +1,57 @@
-# genderchat
+# GenderChat Backend API
 
-A new Flutter project.
+Node.js + Express + MongoDB Atlas + Socket.IO
 
-## Getting Started
+## Setup
 
-This project is a starting point for a Flutter application.
+1. Install dependencies:
+```bash
+   npm install
+```
 
-A few resources to get you started if this is your first Flutter project:
+2. Create `.env` file:
+```env
+   PORT=3000
+   MONGODB_URI=your_mongodb_atlas_uri
+   JWT_SECRET=your_secret_key
+   NODE_ENV=development
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+3. Run development server:
+```bash
+   npm run dev
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## API Endpoints
+
+### Auth
+- `POST /api/auth/register` - Register new user
+- `POST /api/auth/login` - Login user
+- `GET /api/auth/me` - Get current user (requires auth)
+
+### Messages
+- `GET /api/messages/:roomId` - Get messages for room (requires auth)
+- `POST /api/messages` - Send message (requires auth)
+
+## Socket.IO Events
+
+### Client → Server
+- `join-room` - Join a chat room
+- `leave-room` - Leave a chat room
+- `send-message` - Send a message
+
+### Server → Client
+- `new-message` - Receive new message
+- `error` - Error notification
+
+## Deployment
+
+### Render.com
+1. Connect GitHub repo
+2. Set environment variables
+3. Deploy!
+
+### Railway
+1. Connect repo
+2. Add MongoDB Atlas URI
+3. Deploy!

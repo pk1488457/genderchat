@@ -5,7 +5,7 @@ import '../models/message.dart';
 
 class ApiService {
   // CHANGE THIS TO YOUR BACKEND URL
-  static const String baseUrl = 'http://YOUR_IP_ADDRESS:3000/api';
+  static const String baseUrl = 'http://10.144.144.92:3000/api';
 
   String? _token;
 

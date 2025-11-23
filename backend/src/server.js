@@ -5,9 +5,12 @@ import dotenv from 'dotenv';
 import { createServer } from 'http';
 import { Server } from 'socket.io';
 import authRoutes from './routes/auth.js';
-import messageRoutes from './routes/messages.js';
+import messageRoutes from './routes/message.js';
 import Message from './models/Message.js';
 import jwt from 'jsonwebtoken';
+import { authLimiter, messageLimiter } from './middleware/rateLimiter.js';
+import { errorHandler } from './middleware/errorHandler.js';
+
 
 dotenv.config();
 
@@ -26,6 +29,7 @@ app.use(express.json());
 
 // Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/auth/register', authLimiter);
 app.use('/api/messages', messageRoutes);
 
 app.get('/', (req, res) => {
@@ -83,6 +87,7 @@ io.on('connection', (socket) => {
     console.log('User disconnected:', socket.userId);
   });
 });
+app.use(errorHandler);
 
 // MongoDB Connection
 mongoose.connect(process.env.MONGODB_URI)

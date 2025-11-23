@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
-import '../providers/chat_provider.dart';
 import '../models/room.dart';
 import 'chat_room_screen.dart';
 
@@ -17,7 +16,7 @@ class RoomSelectionScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Choose a Room'),
         actions: [
-          PopupMenuButton(
+          PopupMenuButton<int>(
             icon: CircleAvatar(
               backgroundColor: user.gender == 'male'
                   ? const Color(0xFF3B82F6)
@@ -30,8 +29,11 @@ class RoomSelectionScreen extends StatelessWidget {
                 ),
               ),
             ),
-            itemBuilder: (context) => [
+
+            // ✅ FIXED — itemBuilder now returns List<PopupMenuEntry>
+            itemBuilder: (context) => <PopupMenuEntry<int>>[
               PopupMenuItem(
+                enabled: false,
                 child: Row(
                   children: [
                     Icon(Icons.person, color: Colors.grey[400]),
@@ -54,9 +56,10 @@ class RoomSelectionScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                enabled: false,
               ),
+
               const PopupMenuDivider(),
+
               PopupMenuItem(
                 child: Row(
                   children: [
@@ -76,6 +79,7 @@ class RoomSelectionScreen extends StatelessWidget {
           const SizedBox(width: 8),
         ],
       ),
+
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -91,6 +95,8 @@ class RoomSelectionScreen extends StatelessWidget {
                 itemCount: accessibleRooms.length,
                 itemBuilder: (context, index) {
                   final roomType = accessibleRooms[index];
+
+                  // ✅ FIXED — convert RoomType → Room object
                   final room = Room.fromType(roomType);
 
                   return _RoomCard(
@@ -106,6 +112,7 @@ class RoomSelectionScreen extends StatelessWidget {
                 },
               ),
             ),
+
             const SizedBox(height: 16),
             Text(
               'Real-time chat powered by MongoDB Atlas',
@@ -141,7 +148,6 @@ class _RoomCard extends StatelessWidget {
         ),
         child: Stack(
           children: [
-            // Background Icon
             Positioned(
               top: -20,
               right: -20,
@@ -155,7 +161,6 @@ class _RoomCard extends StatelessWidget {
               ),
             ),
 
-            // Content
             Padding(
               padding: const EdgeInsets.all(20),
               child: Column(
