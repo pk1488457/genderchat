@@ -5,42 +5,56 @@ import '../models/message.dart';
 class MessageBubble extends StatelessWidget {
   final Message message;
   final bool isMe;
+  final String? userName; // Add this to double-check
 
   const MessageBubble({
     super.key,
     required this.message,
     required this.isMe,
+    this.userName,
   });
 
   @override
   Widget build(BuildContext context) {
+    // Double check with userName if provided
+    final shouldBeRight = userName != null
+        ? message.senderName == userName
+        : isMe;
+
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
         mainAxisAlignment:
-        isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
+        shouldBeRight ? MainAxisAlignment.end : MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          if (!isMe) ...[
+          // Left side - Other person's avatar
+          if (!shouldBeRight) ...[
             CircleAvatar(
               radius: 16,
               backgroundColor: Colors.grey[700],
               child: Text(
-                message.senderName[0].toUpperCase(),
+                message.senderName.isNotEmpty
+                    ? message.senderName[0].toUpperCase()
+                    : '?',
                 style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
+                  color: Colors.white,
                 ),
               ),
             ),
             const SizedBox(width: 8),
           ],
+
+          // Message content
           Flexible(
             child: Column(
               crossAxisAlignment:
-              isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+              shouldBeRight ? CrossAxisAlignment.end : CrossAxisAlignment.start,
               children: [
-                if (!isMe)
+                // Show sender name for other people
+                if (!shouldBeRight)
                   Padding(
                     padding: const EdgeInsets.only(left: 12, bottom: 4),
                     child: Text(
@@ -52,36 +66,38 @@ class MessageBubble extends StatelessWidget {
                       ),
                     ),
                   ),
+
+                // Message bubble
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 16,
                     vertical: 10,
                   ),
                   decoration: BoxDecoration(
-                    color: isMe
-                        ? const Color(0xFF3B82F6)
-                        : Theme.of(context).colorScheme.surface,
+                    color: shouldBeRight
+                        ? const Color(0xFF3B82F6) // Blue for MY messages
+                        : Theme.of(context).colorScheme.surface, // Gray for OTHERS
                     borderRadius: BorderRadius.only(
                       topLeft: const Radius.circular(16),
                       topRight: const Radius.circular(16),
-                      bottomLeft:
-                      isMe ? const Radius.circular(16) : Radius.zero,
-                      bottomRight:
-                      isMe ? Radius.zero : const Radius.circular(16),
+                      bottomLeft: shouldBeRight ? const Radius.circular(16) : Radius.zero,
+                      bottomRight: shouldBeRight ? Radius.zero : const Radius.circular(16),
                     ),
-                    border: isMe
+                    border: shouldBeRight
                         ? null
                         : Border.all(color: Colors.grey[800]!),
                   ),
                   child: Text(
                     message.content,
                     style: TextStyle(
-                      color: isMe ? Colors.white : Colors.grey[200],
+                      color: shouldBeRight ? Colors.white : Colors.grey[200],
                       fontSize: 14,
                       height: 1.4,
                     ),
                   ),
                 ),
+
+                // Timestamp
                 Padding(
                   padding: const EdgeInsets.only(top: 4, left: 12, right: 12),
                   child: Text(
@@ -95,6 +111,20 @@ class MessageBubble extends StatelessWidget {
               ],
             ),
           ),
+
+          // Right side - My avatar
+          if (shouldBeRight) ...[
+            const SizedBox(width: 8),
+            CircleAvatar(
+              radius: 16,
+              backgroundColor: const Color(0xFF3B82F6),
+              child: const Icon(
+                Icons.person,
+                size: 16,
+                color: Colors.white,
+              ),
+            ),
+          ],
         ],
       ),
     );

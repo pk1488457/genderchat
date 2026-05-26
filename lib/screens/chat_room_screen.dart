@@ -33,8 +33,17 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
     final chat = context.read<ChatProvider>();
 
     if (!_isInitialized && auth.token != null) {
+      print('🎯 Initializing chat in room screen');
+
+      // ⭐ IMPORTANT: Pass API service instance
+      chat.setApiService(auth.api);
+
+      // Initialize socket with token
       chat.initialize(auth.token!);
+
+      // Load messages
       chat.loadMessages(widget.room.id);
+
       _isInitialized = true;
     }
   }
@@ -52,12 +61,23 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
     if (text.isEmpty) return;
 
     final user = context.read<AuthProvider>().user!;
-    context.read<ChatProvider>().sendMessage(text, user.name);
+    final chatProvider = context.read<ChatProvider>();
 
+    print('═══════════════════════════════════');
+    print('🔍 SENDING MESSAGE DEBUG:');
+    print('Current User ID: ${user.id}');
+    print('Current User Name: ${user.name}');
+    print('Message: $text');
+    print('═══════════════════════════════════');
+
+    // Clear input immediately
     _messageController.clear();
 
-    // Scroll to bottom
-    Future.delayed(const Duration(milliseconds: 100), () {
+    // Send message
+    chatProvider.sendMessage(text, user.name);
+
+    // Scroll to bottom after a short delay
+    Future.delayed(const Duration(milliseconds: 500), () {
       if (_scrollController.hasClients) {
         _scrollController.animateTo(
           _scrollController.position.maxScrollExtent,
@@ -167,11 +187,27 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
               itemCount: chatProvider.messages.length,
               itemBuilder: (context, index) {
                 final message = chatProvider.messages[index];
-                final isMe = message.senderId == user.id;
+
+
+                final isMe = message.senderName == user.name;
+
+
+                if (index < 3) {
+                  print('════════════════════════════════');
+                  print('Message ${index + 1} Debug:');
+                  print('Message sender ID: ${message.senderId}');
+                  print('Message sender name: ${message.senderName}');
+                  print('Current user ID: ${user.id}');
+                  print('Current user name: ${user.name}');
+                  print('isMe (by name): $isMe');
+                  print('isMe (by ID): ${message.senderId.toString() == user.id.toString()}');
+                  print('════════════════════════════════');
+                }
 
                 return MessageBubble(
                   message: message,
                   isMe: isMe,
+                  userName: user.name, // Pass current user name
                 );
               },
             ),
@@ -207,6 +243,7 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
                       ),
                       maxLines: null,
                       textCapitalization: TextCapitalization.sentences,
+                      onSubmitted: (_) => _sendMessage(),
                     ),
                   ),
                   const SizedBox(width: 8),

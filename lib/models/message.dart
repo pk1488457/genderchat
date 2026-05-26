@@ -17,12 +17,12 @@ class Message {
 
   factory Message.fromJson(Map<String, dynamic> json) {
     return Message(
-      id: json['_id'] ?? json['id'],
-      roomId: json['roomId'],
-      senderId: json['senderId'],
-      senderName: json['senderName'],
-      content: json['content'],
-      timestamp: DateTime.parse(json['timestamp'] ?? json['createdAt']),
+      id: json['_id']?.toString() ?? json['id']?.toString() ?? '',
+      roomId: json['roomId']?.toString() ?? '',
+      senderId: json['senderId']?.toString() ?? '', // Convert to string
+      senderName: json['senderName']?.toString() ?? '',
+      content: json['content']?.toString() ?? '',
+      timestamp: DateTime.parse(json['timestamp'] ?? json['createdAt'] ?? DateTime.now().toIso8601String()),
     );
   }
 
@@ -35,5 +35,10 @@ class Message {
       'content': content,
       'timestamp': timestamp.toIso8601String(),
     };
+  }
+
+  // Helper method to check if message is from current user
+  bool isFromUser(String userId) {
+    return senderId.toString() == userId.toString();
   }
 }

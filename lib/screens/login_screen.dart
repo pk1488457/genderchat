@@ -98,6 +98,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           controller: _emailController,
                           decoration: InputDecoration(
                             labelText: 'Email',
+                            labelStyle: TextStyle(color: Colors.grey[400]),
                             prefixIcon: const Icon(Icons.email_outlined),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),
@@ -105,6 +106,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             filled: true,
                             fillColor: Theme.of(context).scaffoldBackgroundColor,
                           ),
+                          style: const TextStyle(color: Colors.white),
                           keyboardType: TextInputType.emailAddress,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
@@ -121,6 +123,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           controller: _passwordController,
                           decoration: InputDecoration(
                             labelText: 'Password',
+                            labelStyle: TextStyle(color: Colors.grey[400]),
                             prefixIcon: const Icon(Icons.lock_outline),
                             suffixIcon: IconButton(
                               icon: Icon(
@@ -140,6 +143,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             filled: true,
                             fillColor: Theme.of(context).scaffoldBackgroundColor,
                           ),
+                          style: const TextStyle(color: Colors.white),
                           obscureText: _obscurePassword,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
@@ -159,6 +163,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor:
                                   Theme.of(context).colorScheme.primary,
+                                  foregroundColor: Colors.white, // ⭐ WHITE TEXT
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12),
                                   ),
@@ -177,6 +182,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.bold,
+                                    color: Colors.white, // ⭐ WHITE TEXT
                                   ),
                                 ),
                               ),

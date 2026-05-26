@@ -46,7 +46,22 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
 
     if (mounted) {
-      if (!success && auth.error != null) {
+      if (success) {
+        // ⭐ FIX: Navigate to room selection and remove all previous routes
+        Navigator.of(context).pushNamedAndRemoveUntil(
+          '/',
+              (route) => false,
+        );
+
+        // Show success message
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Registration successful! Welcome!'),
+            backgroundColor: Colors.green,
+            duration: Duration(seconds: 2),
+          ),
+        );
+      } else if (auth.error != null) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(auth.error!),
@@ -103,6 +118,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           controller: _nameController,
                           decoration: InputDecoration(
                             labelText: 'Name',
+                            labelStyle: TextStyle(color: Colors.grey[400]),
                             prefixIcon: const Icon(Icons.person_outline),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),
@@ -110,6 +126,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             filled: true,
                             fillColor: Theme.of(context).scaffoldBackgroundColor,
                           ),
+                          style: const TextStyle(color: Colors.white),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
                               return 'Please enter your name';
@@ -122,6 +139,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           controller: _emailController,
                           decoration: InputDecoration(
                             labelText: 'Email',
+                            labelStyle: TextStyle(color: Colors.grey[400]),
                             prefixIcon: const Icon(Icons.email_outlined),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),
@@ -129,6 +147,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             filled: true,
                             fillColor: Theme.of(context).scaffoldBackgroundColor,
                           ),
+                          style: const TextStyle(color: Colors.white),
                           keyboardType: TextInputType.emailAddress,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
@@ -145,6 +164,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           controller: _passwordController,
                           decoration: InputDecoration(
                             labelText: 'Password',
+                            labelStyle: TextStyle(color: Colors.grey[400]),
                             prefixIcon: const Icon(Icons.lock_outline),
                             suffixIcon: IconButton(
                               icon: Icon(
@@ -164,6 +184,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             filled: true,
                             fillColor: Theme.of(context).scaffoldBackgroundColor,
                           ),
+                          style: const TextStyle(color: Colors.white),
                           obscureText: _obscurePassword,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
@@ -183,7 +204,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           children: [
                             Text(
                               'Gender',
-                              style: Theme.of(context).textTheme.titleSmall,
+                              style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                                color: Colors.white,
+                              ),
                             ),
                             const SizedBox(height: 12),
                             Row(
@@ -206,6 +229,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                           color: _selectedGender == 'male'
                                               ? const Color(0xFF3B82F6)
                                               : Colors.grey[800]!,
+                                          width: 2,
                                         ),
                                       ),
                                       child: Row(
@@ -225,6 +249,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                                   ? Colors.white
                                                   : Colors.grey[400],
                                               fontWeight: FontWeight.bold,
+                                              fontSize: 16,
                                             ),
                                           ),
                                         ],
@@ -251,6 +276,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                           color: _selectedGender == 'female'
                                               ? const Color(0xFFEC4899)
                                               : Colors.grey[800]!,
+                                          width: 2,
                                         ),
                                       ),
                                       child: Row(
@@ -270,6 +296,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                                   ? Colors.white
                                                   : Colors.grey[400],
                                               fontWeight: FontWeight.bold,
+                                              fontSize: 16,
                                             ),
                                           ),
                                         ],
@@ -293,6 +320,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor:
                                   Theme.of(context).colorScheme.secondary,
+                                  foregroundColor: Colors.white,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12),
                                   ),
@@ -311,6 +339,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.bold,
+                                    color: Colors.white,
                                   ),
                                 ),
                               ),

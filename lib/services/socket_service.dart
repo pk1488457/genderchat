@@ -2,46 +2,74 @@ import 'package:socket_io_client/socket_io_client.dart' as IO;
 import '../models/message.dart';
 
 class SocketService {
-  // CHANGE THIS TO YOUR BACKEND URL
-  static const String socketUrl = 'http://YOUR_IP_ADDRESS:3000';
+  // ⚠️ CHANGE THIS TO YOUR BACKEND URL
+  static const String socketUrl = 'https://genderchat-backend.onrender.com';
 
   IO.Socket? _socket;
   Function(Message)? onNewMessage;
+  bool _isConnected = false;
+
+  bool get isConnected => _isConnected;
 
   void connect(String token) {
-    _socket = IO.io(socketUrl, <String, dynamic>{
-      'transports': ['websocket'],
-      'autoConnect': false,
-      'auth': {'token': token},
-    });
+    print('🔌 Attempting to connect to: $socketUrl');
+
+    _socket = IO.io(socketUrl,
+        IO.OptionBuilder()
+            .setTransports(['websocket'])
+            .disableAutoConnect()
+            .setAuth({'token': token})
+            .build()
+    );
 
     _socket!.connect();
 
-    _socket!.on('connect', (_) {
-      print('✅ Socket connected');
+    _socket!.onConnect((_) {
+      print('✅ Socket connected successfully');
+      _isConnected = true;
     });
 
     _socket!.on('new-message', (data) {
+      print('📨 Received new message: $data');
       if (onNewMessage != null) {
-        onNewMessage!(Message.fromJson(data));
+        try {
+          onNewMessage!(Message.fromJson(data));
+        } catch (e) {
+          print('❌ Error parsing message: $e');
+        }
       }
     });
 
-    _socket!.on('disconnect', (_) {
+    _socket!.onDisconnect((_) {
       print('❌ Socket disconnected');
+      _isConnected = false;
     });
 
-    _socket!.on('error', (error) {
-      print('Socket error: $error');
+    _socket!.onError((error) {
+      print('❌ Socket error: $error');
+      _isConnected = false;
+    });
+
+    _socket!.onConnectError((error) {
+      print('❌ Connection error: $error');
+      _isConnected = false;
     });
   }
 
   void joinRoom(String roomId) {
-    _socket?.emit('join-room', roomId);
+    if (_socket != null && _isConnected) {
+      print('🚪 Joining room: $roomId');
+      _socket!.emit('join-room', roomId);
+    } else {
+      print('⚠️ Cannot join room - socket not connected');
+    }
   }
 
   void leaveRoom(String roomId) {
-    _socket?.emit('leave-room', roomId);
+    if (_socket != null && _isConnected) {
+      print('🚪 Leaving room: $roomId');
+      _socket!.emit('leave-room', roomId);
+    }
   }
 
   void sendMessage({
@@ -49,15 +77,22 @@ class SocketService {
     required String content,
     required String senderName,
   }) {
-    _socket?.emit('send-message', {
-      'roomId': roomId,
-      'content': content,
-      'senderName': senderName,
-    });
+    if (_socket != null && _isConnected) {
+      print('📤 Sending message to room $roomId: $content');
+      _socket!.emit('send-message', {
+        'roomId': roomId,
+        'content': content,
+        'senderName': senderName,
+      });
+    } else {
+      print('⚠️ Cannot send message - socket not connected');
+    }
   }
 
   void disconnect() {
+    print('🔌 Disconnecting socket');
     _socket?.disconnect();
     _socket?.dispose();
+    _isConnected = false;
   }
 }
