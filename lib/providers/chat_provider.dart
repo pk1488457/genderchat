@@ -17,7 +17,6 @@ class ChatProvider with ChangeNotifier {
   String? get currentRoom => _currentRoom;
   bool get isConnected => _socket.isConnected;
 
-  // Set API service from AuthProvider
   void setApiService(ApiService api) {
     _api = api;
     print('✅ API Service set in ChatProvider');

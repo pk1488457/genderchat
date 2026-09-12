@@ -7,7 +7,7 @@ import '../services/api_service.dart';
 class AuthProvider with ChangeNotifier {
   User? _user;
   String? _token;
-  final ApiService _api = ApiService(); // Single instance
+  final ApiService _api = ApiService(); 
   bool _isLoading = false;
   String? _error;
 

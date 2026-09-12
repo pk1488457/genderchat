@@ -35,13 +35,11 @@ class _ChatRoomScreenState extends State<ChatRoomScreen> {
     if (!_isInitialized && auth.token != null) {
       print('🎯 Initializing chat in room screen');
 
-      // ⭐ IMPORTANT: Pass API service instance
+    
       chat.setApiService(auth.api);
 
-      // Initialize socket with token
       chat.initialize(auth.token!);
 
-      // Load messages
       chat.loadMessages(widget.room.id);
 
       _isInitialized = true;

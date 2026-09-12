@@ -2,7 +2,7 @@ import 'package:socket_io_client/socket_io_client.dart' as IO;
 import '../models/message.dart';
 
 class SocketService {
-  // ⚠️ CHANGE THIS TO YOUR BACKEND URL
+  
   static const String socketUrl = 'https://genderchat-backend.onrender.com';
 
   IO.Socket? _socket;

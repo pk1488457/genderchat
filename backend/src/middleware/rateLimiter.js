@@ -14,4 +14,4 @@ export const messageLimiter = rateLimit({
   message: 'Too many messages, please slow down',
   standardHeaders: true,
   legacyHeaders: false,
-});
+});56

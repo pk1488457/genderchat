@@ -163,7 +163,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor:
                                   Theme.of(context).colorScheme.primary,
-                                  foregroundColor: Colors.white, // ⭐ WHITE TEXT
+                                  foregroundColor: Colors.white,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12),
                                   ),
@@ -182,7 +182,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.bold,
-                                    color: Colors.white, // ⭐ WHITE TEXT
+                                    color: Colors.white,
                                   ),
                                 ),
                               ),
@@ -195,7 +195,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 24),
 
-                // Register Link
+               
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
